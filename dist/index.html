@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DealLens • Bulk &amp; Block Deals</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div class="wrap nav">
+<div class="brand"><svg viewBox="0 0 34 34" width="34" aria-hidden="true"><rect width="34" height="34" rx="9" fill="#6149e7"/><path d="M8 24V17M15 24V11M22 24V7" transform="skewX(-12) translate(5 0)" stroke="white" stroke-width="4.6" /></svg>DealLens</div>
+<nav><button data-page="overview" class="active"><i data-i="grid"></i>Overview</button><button data-page="watch"><i data-i="star"></i>Watchlist</button><button data-page="alerts"><i data-i="bell"></i>Alerts<span id="count"></span></button></nav>
+<div class="actions"><button id="mode" class="plain"><i data-i="database"></i><span>Demo data</span><i data-i="down"></i></button><button class="primary" id="import"><i data-i="upload"></i>Import CSV</button></div>
+</div></header>
+<main class="wrap">
+<div class="bar hero"><div><h1 id="title">Bulk &amp; Block Deals</h1><div class="muted" id="subtitle"></div></div><div class="actions"><button id="dateBtn"><i data-i="calendar"></i><span></span><i data-i="down"></i></button><button id="export"><i data-i="download"></i>Export CSV</button></div></div>
+<div id="rules"></div>
+<div id="metrics"></div>
+<section id="charts">
+<article><div class="bar"><h2>Deal activity</h2><div class="switch"><button data-unit="value" class="active">Value</button><button data-unit="rows">Count</button></div></div>
+<div class="legend"><span class="dot buy"></span>Buy<span class="dot sell"></span>Sell <span id="unitText"></span></div>
+<div id="plot"></div></article>
+<article><div class="bar"><h2>Top securities</h2><select id="rank" aria-label="Rank by"><option value="gross">Gross value</option><option value="buy">Buy value</option><option value="sell">Sell value</option><option value="rows">Count</option></select></div><div id="leaders"></div></article>
+</section>
+<article id="deals"><div class="bar toolbar"><div class="row"><h2>Deal explorer</h2><span id="result"></span></div>
+<div class="filters">
+<label class="search"><i data-i="search"></i><input id="query" type="search" aria-label="Search" placeholder="Search security or client"></label>
+<select id="type" aria-label="Deal type"><option value="">All types</option><option>Bulk</option><option>Block</option></select>
+<select id="market" aria-label="Exchange"><option value="">All exchanges</option><option>NSE</option><option>BSE</option></select>
+<select id="side" aria-label="Side"><option value="">Both sides</option><option>Buy</option><option>Sell</option></select>
+<button id="more"><i data-i="filter"></i>Filters</button></div></div>
+<div id="applied"></div><div class="scroll"><table><thead id="heads"></thead><tbody id="body"></tbody></table></div>
+<div class="bar pages"><span id="range"></span><div class="row"><button id="prev" aria-label="Previous page"><i data-i="left"></i></button><span id="page"></span><button id="next" aria-label="Next page"><i data-i="right"></i></button></div></div>
+</article>
+<footer><span>Each row is one disclosed side. Gross values may include both sides of a trade.</span><div class="row"><button class="plain" id="guide"><i data-i="info"></i>Methodology</button></div></footer>
+</main>
+<dialog id="modal"></dialog><div role="status" id="toast" hidden></div>
+<script src="data.js"></script><script src="app.js"></script>
+</body></html>
